@@ -1,4 +1,6 @@
-# Notify QA Wolf on Deploy
+# Upload Run Inputs Executable
+
+> ⚠️ **Deprecated for Android and iOS builds.** Upload them with [`qawolf/upload-build-action`](https://github.com/qawolf/upload-build-action) instead, and pass its `build-id` output to [`qawolf/notify-qawolf-on-deploy-action@v3`](https://github.com/qawolf/notify-qawolf-on-deploy-action) as `builds`, so every run records which build it tested. See [Upload builds](https://docs.qawolf.com/upload-builds). This action keeps working, and Windows and Linux app files still take this path.
 
 ## Introduction
 
@@ -17,7 +19,7 @@ package](https://www.npmjs.com/package/@qawolf/ci-sdk).
 
 ### `destination-file-path`
 
-The location the file will be available at in the playground's file system.
+The location the file will be available at in the runner's file system.
 
 ### Usage Example
 
@@ -39,7 +41,7 @@ jobs:
 
 ### Usage within in a Trigger Workflow
 
-The `qawolf/upload-run-inputs-executable-action` will output `destination-file-path` with the location the file will be available at in the playground's file system. To use this in a test workflow you can add this value as a `RUN_INPUT_PATH` environmental variable in the `qawolf/notify-qawolf-on-deploy-action@v1` action.
+The `qawolf/upload-run-inputs-executable-action` will output `destination-file-path` with the location the file will be available at in the runner's file system. To use this in a test workflow you can add this value as a `RUN_INPUT_PATH` environmental variable in the `qawolf/notify-qawolf-on-deploy-action@v1` action.
 
 For official documentation on Triggering test runs refer to [Trigger test runs on deployment](https://qawolf.notion.site/Triggering-test-runs-on-deployment-0f12fb5260de4362a5ebe33d8a2f9538)
 

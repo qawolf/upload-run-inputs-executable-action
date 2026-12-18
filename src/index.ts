@@ -77,7 +77,8 @@ async function runGitHubAction() {
 
   core.setOutput(
     "destination-file-path",
-    generateSignedUrlResult.playgroundFileLocation,
+    generateSignedUrlResult.interactiveRunFileLocation ??
+      generateSignedUrlResult.playgroundFileLocation,
   );
 
   core.info(`Successfully uploaded the file ${fileName}.`);
